@@ -1,0 +1,80 @@
+{
+  "name": "@gugupy/adminjs-keycloak",
+  "version": "1.0.0",
+  "description": "Keycloak authentication provider for AdminJS.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components/login": {
+      "types": "./dist/components/login.d.ts",
+      "import": "./dist/components/login.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\"",
+    "check": "npm run lint && npm run format:check",
+    "fix": "npm run lint:fix && npm run format",
+    "prepare": "husky"
+  },
+  "keywords": [
+    "keycloak",
+    "adminjs",
+    "auth",
+    "authentication",
+    "oauth",
+    "sso",
+    "admin-panel"
+  ],
+  "author": "gugu.ap900@gmail.com",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gugupy/adminjs-keycloak.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gugupy/adminjs-keycloak/issues"
+  },
+  "homepage": "https://github.com/gugupy/adminjs-keycloak#readme",
+  "files": [
+    "dist/",
+    "LICENSE",
+    "README.md"
+  ],
+  "lint-staged": {
+    "src/**/*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write",
+      "git add"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.37.0",
+    "@types/axios": "^0.9.36",
+    "@types/node": "^24.7.2",
+    "@typescript-eslint/eslint-plugin": "^8.46.1",
+    "@typescript-eslint/parser": "^8.46.1",
+    "eslint": "^9.37.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.4",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@types/dotenv": "^6.1.1",
+    "adminjs": "^7.8.17",
+    "axios": "^1.12.2",
+    "dotenv": "^17.2.3"
+  }
+}
