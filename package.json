@@ -1,6 +1,6 @@
 {
   "name": "@gugupy/adminjs-keycloak",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Keycloak authentication provider for AdminJS.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

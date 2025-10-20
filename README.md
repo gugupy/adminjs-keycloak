@@ -25,8 +25,7 @@ const authProvider = new KeycloakAuthProvider({
     realm: 'your-realm',
     clientId: 'your-client-id',
     clientSecret: 'your-client-secret',
-    adminJsUrl: 'http://localhost:3000',
-    loginPath: '/admin/login',
+    redirectUri: 'http://localhost:3000/admin/login', 
   },
 });
 ```
@@ -81,54 +80,30 @@ app.get(admin.options.rootPath + '/login', async (req, res, next) => {
   next();
 });
 
-```
+app.get(admin.options.logoutPath, async (req, res) => {
+  // Destroy the session and redirect to the login page
+  const logoutUrl = await provider.handleLogout({ req, res });
+  console.log('Logout URL:', logoutUrl);
+  const session = (req as any).session;
 
-> **Why this middleware is needed**: Keycloak redirects back to your application with a GET request containing the authorization code. However, AdminJS expects authentication data to come via POST requests. This middleware bridges that gap by creating an HTML form that automatically submits the authorization code as a POST request to AdminJS.
-
-### Overriding the Login Component
-
-To use the Keycloak login component, you have two options:
-
-#### First create a component that return KeycloakLogin
-
-```typescript
-// components/login.tsx
-import { KeycloakLogin } from "@gugupy/adminjs-keycloak/components/login";
-import React from "react";
-
-const Login = () => {
-  return <KeycloakLogin />;
-};
-
-export default Login;
-```
-
-#### Then override the Login component in the componentLoader
-
-```typescript
-import { ComponentLoader } from 'adminjs';
-
-const componentLoader = new ComponentLoader();
-
-export const Components = {
-  Login: componentLoader.override('Login', "../components/login"),
-};
-
-export default componentLoader;
-```
-
-**Common Integration:**
-
-```typescript
-// Use the componentLoader with AdminJS
-const admin = new AdminJS({
-  componentLoader,
-  branding: {
-    companyName: 'Your Company',
-  },
-  // ... rest of your configuration
+  if (session && typeof session.destroy === 'function') {
+    session.destroy(() => {
+      res.redirect(logoutUrl);
+    });
+  } else {
+    res.redirect(logoutUrl);
+  }
 });
 ```
+
+> **Why this middleware is needed**: Keycloak redirects back with a GET containing the authorization code, while AdminJS expects a POST — this middleware converts the code into an automatic POST so AdminJS can complete authentication. For logout, destroy the AdminJS session and redirect to Keycloak's logout URL (for example via provider.handleLogout) to fully sign the user out.
+
+
+### Example — complete working implementation
+
+For a full, ready-to-run example that shows configuration, the Express middleware for handling Keycloak callbacks, and logout handling, check the example repository below. It contains the complete source code, setup instructions, and required environment variables to run locally.
+[Example](https://github.com/gugupy/adminjs-express-keycloak.git)
+
 
 ### Configuration Options
 
@@ -138,8 +113,7 @@ const admin = new AdminJS({
 | `realm` | Keycloak realm name | ✅ |
 | `clientId` | Client ID registered in Keycloak | ✅ |
 | `clientSecret` | Client secret (for confidential clients) | ✅ |
-| `adminJsUrl` | Base URL of your AdminJS application | ✅ |
-| `loginPath` | Login route path (default: '/admin/login') | ✅ |
+| `redirectUri` | Base URL of your AdminJS application | ✅ |
 
 ### Authentication Flow
 
@@ -154,7 +128,10 @@ const admin = new AdminJS({
 
 Watch the authentication flow in action:
 
-![Keycloak Authentication Flow Demo](./auth-flow.gif)
+<video width="100%" controls>
+  <source src="./auth-flow.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
 *The animation demonstrates the complete Keycloak OAuth flow integration with AdminJS, showing the user experience from login button click to successful authentication.*
 
