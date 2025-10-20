@@ -128,10 +128,7 @@ For a full, ready-to-run example that shows configuration, the Express middlewar
 
 Watch the authentication flow in action:
 
-<video width="100%" controls>
-  <source src="./auth-flow.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+![Demo](./auth-flow.gif)
 
 *The animation demonstrates the complete Keycloak OAuth flow integration with AdminJS, showing the user experience from login button click to successful authentication.*
 
