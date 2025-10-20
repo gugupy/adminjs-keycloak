@@ -2,6 +2,8 @@
 
 Keycloak authentication provider for AdminJS.
 
+Find the working example [here](https://github.com/gugupy/adminjs-express-keycloak.git)
+
 > **⚠️ Compatibility Note**: This package has been tested and verified to work with the `@adminjs/express` plugin only. While it may work with other AdminJS plugins (Fastify, Hapi, etc.), it has not been tested with those frameworks. If you use this package with other plugins, please test thoroughly and report any issues.
 
 ## Installation
@@ -97,13 +99,6 @@ app.get(admin.options.logoutPath, async (req, res) => {
 ```
 
 > **Why this middleware is needed**: Keycloak redirects back with a GET containing the authorization code, while AdminJS expects a POST — this middleware converts the code into an automatic POST so AdminJS can complete authentication. For logout, destroy the AdminJS session and redirect to Keycloak's logout URL (for example via provider.handleLogout) to fully sign the user out.
-
-
-### Example — complete working implementation
-
-For a full, ready-to-run example that shows configuration, the Express middleware for handling Keycloak callbacks, and logout handling, check the example repository below. It contains the complete source code, setup instructions, and required environment variables to run locally.
-[Example](https://github.com/gugupy/adminjs-express-keycloak.git)
-
 
 ### Configuration Options
 
