@@ -66,7 +66,8 @@ export async function getToken(params: {
   const res = await fetch(tokenUrl, { method: 'POST', headers, body: body.toString() });
 
   if (!res.ok) {
-    throw KeycloakError.http(`HTTP error ${res.status} - ${res.statusText}`);
+    console.error(`Token request failed: ${res.status} ${res.statusText}`);
+    throw KeycloakError.auth('Unable to sign in. Please try again.');
   }
 
   const raw = await res.json();
@@ -108,9 +109,8 @@ export async function getUserInfo(
   });
 
   if (!res.ok) {
-    const message = `HTTP error ${res.status}- ${res.statusText}`;
-    console.log(message);
-    throw KeycloakError.http(message);
+    console.error(`User info fetch failed: ${res.status} ${res.statusText}`);
+    throw KeycloakError.auth('Unable to sign in. Please try again.');
   }
 
   const data = await res.json();

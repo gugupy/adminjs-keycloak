@@ -156,7 +156,7 @@ class KeycloakAuthProvider extends BaseAuthProvider {
       console.log('User Info:', userInfo);
 
       if (!userInfo.isEmailVerified) {
-        throw KeycloakError.notVerified('Email is not verified!');
+        throw KeycloakError.notVerified('User email is not verified!');
       }
 
       const currentAdmin: CurrentAdmin = {
