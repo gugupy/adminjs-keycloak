@@ -68,10 +68,12 @@ This project follows these conventions:
 
 ```text
 src/
-├── index.ts          # Main entry point with KeycloakAuthProvider
+├── helpers.ts        # Token and userinfo helpers
+├── urls.ts           # URL builder for Keycloak endpoints
 ├── types.ts          # TypeScript type definitions
-└── components/
-    └── login.tsx     # Login UI components
+├── provider.ts       # KeycloakAuthProvider implementation
+├── errors.ts         # KeycloakError class
+└── index.ts          # Package entry point / default export
 ```
 
 ## Submitting Changes

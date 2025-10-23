@@ -7,10 +7,7 @@ import type { KeycloakAuthenticatePayload, KeycloakAuthProviderConfig } from './
 import Urls from './urls.js';
 
 /**
- * KeycloakAuthProvider
- *
- * Lightweight AdminJS auth provider addon for Keycloak.
- *
+ * KeycloakAuthProvider — minimal AdminJS auth provider for Keycloak.
  * @param keycloakConfig Keycloak settings: { keycloakUrl, realm, clientId, clientSecret, redirectUri }
  */
 class KeycloakAuthProvider extends BaseAuthProvider {
@@ -36,11 +33,9 @@ class KeycloakAuthProvider extends BaseAuthProvider {
   }
 
   /**
-   * Handle login: exchange an authorization code for a CurrentAdmin via the
-   * configured authenticate function.
+   * Handle login: exchange an authorization code for a CurrentAdmin.
    *
-   * Looks for code in opts.query.code or opts.data.code. Uses opts.data.redirectUri
-   * if present, otherwise the provider's configured redirectUri.
+   * Reads code from opts.data.code or opts.query.code and uses configured redirectUri.
    *
    * @override
    * @param {LoginHandlerOptions} opts
@@ -69,28 +64,21 @@ class KeycloakAuthProvider extends BaseAuthProvider {
   }
 
   /**
-   * Returns a Keycloak end-session URL for the client to redirect to.
-   *
-   * Note: AdminJS does not perform the OpenID Connect end-session flow or revoke
-   * Keycloak server-side sessions/tokens. Implement a custom route if you need
-   * to fully sign a user out of Keycloak.
+   * Return Keycloak end-session URL for client redirect.
+   * AdminJS does not revoke server-side sessions or tokens.
    */
   public override async handleLogout(_context?: any): Promise<any> {
     return this.urls.logout();
   }
 
   /**
-   * Handler exposed at AdminJS's "refreshTokenPath" endpoint to refresh Keycloak tokens.
+   * Refresh Keycloak tokens (used at AdminJS's refreshTokenPath).
    *
-   * Note: this endpoint is not used by AdminJS by default. To call it from the admin UI,
-   * provide a custom AuthenticationBackgroundComponent (via your ComponentLoader) that
-   * invokes this endpoint when you need to refresh short‑lived tokens from an external IdP.
+   * Returns an updated _auth object or an empty object when refresh is not possible.
    *
-   * If no refresh token is available, an empty object is returned.
-   *
-   * @param opts RefreshTokenHandlerOptions - handler options (unused)
+   * @param opts RefreshTokenHandlerOptions
    * @param context any - should include currentAdmin
-   * @returns Promise<any> Updated `_auth` object or `{}` when refresh is not possible
+   * @returns Promise<any>
    */
   public override async handleRefreshToken(
     opts: RefreshTokenHandlerOptions,
@@ -121,17 +109,10 @@ class KeycloakAuthProvider extends BaseAuthProvider {
   /**
    * Exchange an authorization code for Keycloak tokens and return a CurrentAdmin.
    *
-   * Requires context.keycloakConfig: { keycloakUrl, realm, clientId, clientSecret, redirectUri }.
-   * If payload.code and payload.redirectUri are present, exchanges the code at the Keycloak
-   * token endpoint and, on success, optionally queries the userinfo endpoint to obtain an email
-   * (falls back to preferred_username). Returns a CurrentAdmin with:
-   *   - email: string | undefined
-   *   - title: 'Keycloak User'
-   *   - _auth: { accessToken, refreshToken }
+   * Returns null when code or redirectUri are missing. Throws KeycloakError on
+   * configuration or token/userinfo errors.
    *
-   * Returns null on failure. Throws if keycloakConfig is missing.
-   *
-   * @param {KeycloakAuthenticatePayload} payload - Should include authorization code and redirectUri.
+   * @param {KeycloakAuthenticatePayload} payload - { code, redirectUri }
    * @returns {Promise<CurrentAdmin|null>}
    */
   private async authenticate(payload: KeycloakAuthenticatePayload): Promise<CurrentAdmin | null> {

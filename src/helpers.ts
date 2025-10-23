@@ -11,18 +11,16 @@ export enum GrantType {
 }
 
 /**
- * Request an OAuth2 token using various grant types (form-encoded).
+ * Request an OAuth2 token via form-encoded POST.
  *
- * @param params - Parameters for the token request.
- * @param params.tokenUrl - The token endpoint URL.
- * @param params.grantType - The grant type (one of GrantType).
- * @param params.clientId - The client ID.
- * @param params.clientSecret - Optional client secret (required for some grant types).
- * @param params.code - Authorization code (required for authorization_code grant).
- * @param params.redirectUri - Redirect URI (required for authorization_code grant).
- * @param params.refreshToken - Refresh token (required for refresh_token grant).
- * @returns KeycloakTokenResponse.
- * @throws Error when the HTTP request fails or the response does not contain an access_token.
+ * Required params vary by grantType:
+ * - authorization_code: code, redirectUri, clientSecret
+ * - client_credentials: clientSecret
+ * - refresh_token: refreshToken, clientSecret
+ *
+ * @param params Request parameters.
+ * @returns KeycloakTokenResponse
+ * @throws KeycloakError on invalid config, HTTP error, or missing access_token.
  */
 export async function getToken(params: {
   tokenUrl: string;
@@ -84,14 +82,14 @@ export async function getToken(params: {
 }
 
 /**
- * Retrieve user info / protected resource using a Bearer access token.
+ * Fetch user info using an access token.
  *
- * @param userInfoUrl - The endpoint to fetch user information from.
- * @param accessToken - The OAuth2 access token (Bearer).
- * @param accept - Optional Accept header (defaults to application/json).
- * @param tokenType - The token type (Bearer).
- * @returns KeycloakUserInfo.
- * @throws Error when the HTTP request fails.
+ * @param userInfoUrl - Endpoint to fetch user info from.
+ * @param accessToken - OAuth2 access token.
+ * @param clientId - Client ID to read client roles.
+ * @param tokenType - Token type (e.g., "Bearer").
+ * @returns KeycloakUserInfo
+ * @throws KeycloakError on HTTP error.
  */
 export async function getUserInfo(
   userInfoUrl: string,
