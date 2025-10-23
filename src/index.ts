@@ -1,4 +1,4 @@
-import { KeycloakAuthProvider, authenticateKeycloak } from './provider.js';
+import { KeycloakAuthProvider } from './provider.js';
 
 /**
  * @module @adminjs/keycloak
@@ -17,32 +17,27 @@ import { KeycloakAuthProvider, authenticateKeycloak } from './provider.js';
  * ## Usage
  *
  * ```js
- * import { KeycloakAuthProvider, authenticateKeycloak } from '@adminjs/keycloak'
+ * import { KeycloakAuthProvider } from '@adminjs/keycloak'
  * ```
  *
- * It exposes an authentication provider class and middleware function that integrate
+ * It exposes an authentication provider class
  * Keycloak identity provider with AdminJS authentication system.
  *
  * - {@link KeycloakAuthProvider} - Main authentication provider class
- * - {@link authenticateKeycloak} - Middleware function for Keycloak authentication
- * - {@link KeycloakLoginComponent} - Login component for Keycloak authentication
  *
  * ## Basic Example
  *
  * ```js
  * import AdminJS from 'adminjs'
- * import KeycloakAuthProvider, { authenticateKeycloak } from '@gugupy/adminjs-keycloak';
+ * import KeycloakAuthProvider from '@gugupy/adminjs-keycloak';
  *
  * const keycloakConfig = {
- *   authenticate: authenticateKeycloak,
- *   keycloakConfig: {
- *     keycloakUrl: 'https://your-keycloak-server.com',
+ *     url: 'https://your-keycloak-server.com',
  *     realm: 'your-realm',
  *     clientId: 'your-client-id',
  *     clientSecret: 'your-client-secret',
- *     adminJsUrl: 'http://localhost:3000',
- *   },
- * }
+ *     redirectUri: 'http://localhost:3000',
+ *  }
  *
  * const authProvider = new KeycloakAuthProvider(keycloakConfig)
  *
@@ -63,4 +58,3 @@ import { KeycloakAuthProvider, authenticateKeycloak } from './provider.js';
  */
 
 export default KeycloakAuthProvider;
-export { authenticateKeycloak };
